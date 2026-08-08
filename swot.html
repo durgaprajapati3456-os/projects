@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Golden Crust Bakery</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--accent:#ff6b35;
+--gold:#ffd700;
+--dark:#2c1810;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:var(--dark);color:#fff;overflow-x:hidden;}
+
+.bg-glow{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle at 80% 20%, rgba(255,107,53,0.15), transparent 40%),
+radial-gradient(circle at 20% 80%, rgba(255,215,0,0.1), transparent 40%);
+z-index:-1;
+}
+
+nav{
+display:flex; justify-content:space-between; align-items:center;
+padding:15px 5%; position:fixed; width:90%; top:20px; left:5%;
+background:rgba(44,24,16,0.8); backdrop-filter:blur(20px);
+border-radius:50px; border:1px solid rgba(255,107,53,0.3); z-index:1000;
+}
+
+.logo{ font-family:'Playfair Display'; font-size:20px; letter-spacing:2px; color:#fff; text-decoration:none; }
+.logo span{color:var(--accent);}
+
+nav ul{ list-style:none; display:flex; align-items: center;}
+nav ul li a{ color:#fff; text-decoration:none; margin:0 12px; font-size:11px; transition:.3s; text-transform: uppercase; font-weight: 600;}
+nav ul li a:hover{color:var(--accent);}
+
+.member-btn{ border:1px solid var(--accent); padding:8px 20px; border-radius:30px; font-size:11px; text-decoration:none; color:#fff; transition: 0.3s;}
+.member-btn:hover { background: var(--accent); }
+
+.about-section{
+padding:150px 8% 80px;
+}
+
+.nav-buttons{
+display:flex;
+justify-content:space-between;
+margin-top:60px;
+gap:20px;
+}
+
+.nav-btn{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:15px 30px;
+background:rgba(255,107,53,0.1);
+border:2px solid var(--accent);
+color:#fff;
+text-decoration:none;
+border-radius:50px;
+font-weight:600;
+transition:0.3s;
+}
+
+.nav-btn:hover{
+background:var(--accent);
+transform:translateX(5px);
+}
+
+.nav-btn.prev:hover{
+transform:translateX(-5px);
+}
+
+.nav-btn i{
+font-size:18px;
+}
+
+.about-header{
+text-align:center;
+margin-bottom:60px;
+}
+
+.about-header h1{
+font-family:'Playfair Display';
+font-size:50px;
+margin-bottom:15px;
+}
+
+.about-header p{
+color:#aaa;
+font-size:16px;
+max-width:700px;
+margin:0 auto;
+line-height:1.8;
+}
+
+.swot-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:30px;
+margin-top:50px;
+}
+
+.swot-card{
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:20px;
+border:1px solid rgba(255,107,53,0.2);
+transition:0.3s;
+}
+
+.swot-card:hover{
+transform:translateY(-5px);
+border-color:var(--accent);
+box-shadow:0 15px 40px rgba(255,107,53,0.3);
+}
+
+.swot-card h3{
+font-family:'Playfair Display';
+color:var(--gold);
+font-size:28px;
+margin-bottom:20px;
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.swot-card h3 i{
+font-size:35px;
+color:var(--accent);
+}
+
+.swot-card ul{
+list-style:none;
+}
+
+.swot-card li{
+color:#ccc;
+font-size:14px;
+line-height:2;
+padding-left:25px;
+position:relative;
+}
+
+.swot-card li:before{
+content:"✓";
+position:absolute;
+left:0;
+color:var(--accent);
+font-weight:bold;
+}
+
+footer a:hover{
+transform:scale(1.1);
+box-shadow:0 5px 15px rgba(255,107,53,0.5);
+}
+
+@media(max-width:768px){
+.swot-grid{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<nav>
+<a href="index.html" class="logo">GOLDEN<span>.</span> CRUST</a>
+
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="email.html">Email Marketing</a></li>
+    <li><a href="career.html">Promotion</a></li>
+    <li><a href="social.html">Digital Marketing</a></li>
+    <li><a href="video.html">Video Marketing</a></li>
+</ul>
+
+<a href="login.html" class="member-btn" id="userBtn">Login</a>
+</nav>
+
+<section class="about-section">
+    <div class="about-header">
+        <h1>ABOUT <span style="color:var(--accent);">GOLDEN CRUST</span></h1>
+        <p>We are a premium bakery dedicated to providing exceptional baked goods. With expert bakers and high-quality ingredients, we create delicious treats that bring joy to every celebration.</p>
+    </div>
+
+    <div class="swot-grid">
+        
+        <div class="swot-card">
+            <h3><i class="fas fa-star"></i> Strengths</h3>
+            <ul>
+                <li>Expert bakers with 15+ years experience</li>
+                <li>Premium quality ingredients and materials</li>
+                <li>Hygienic and modern bakery facility</li>
+                <li>Wide range of bakery products</li>
+                <li>Strong social media presence and brand reputation</li>
+                <li>Excellent customer service and satisfaction</li>
+            </ul>
+        </div>
+
+        <div class="swot-card">
+            <h3><i class="fas fa-exclamation-triangle"></i> Weaknesses</h3>
+            <ul>
+                <li>Premium pricing may limit customer base</li>
+                <li>Limited locations currently available</li>
+                <li>Pre-order requirement for custom cakes</li>
+                <li>Dependency on skilled bakers</li>
+                <li>Seasonal demand fluctuations</li>
+            </ul>
+        </div>
+
+        <div class="swot-card">
+            <h3><i class="fas fa-lightbulb"></i> Opportunities</h3>
+            <ul>
+                <li>Expanding to new locations in major cities</li>
+                <li>Launching online baking courses</li>
+                <li>Offering home delivery services</li>
+                <li>Partnering with wedding planners and event organizers</li>
+                <li>Creating subscription boxes for regular customers</li>
+                <li>Developing loyalty programs for repeat clients</li>
+            </ul>
+        </div>
+
+        <div class="swot-card">
+            <h3><i class="fas fa-shield-alt"></i> Threats</h3>
+            <ul>
+                <li>Increasing competition from new bakeries</li>
+                <li>Economic downturns affecting luxury spending</li>
+                <li>Home baking trends and DIY kits</li>
+                <li>Rising costs of premium ingredients</li>
+                <li>Changing dietary preferences and health trends</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="nav-buttons">
+        <a href="aso.html" class="nav-btn prev">
+            <i class="fas fa-arrow-left"></i> Back: ASO Analysis
+        </a>
+        <a href="reputation.html" class="nav-btn">
+            Next: Reputation Management <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+<footer style="background:#1a0f08;padding:60px 8% 30px;border-top:2px solid rgba(255,107,53,0.3);margin-top:80px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:50px;margin-bottom:40px;">
+        
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">About Us</h3>
+            <p style="color:#aaa;line-height:1.8;font-size:14px;">Create lasting memories for your celebration by ordering delightful, freshly made, and homemade cakes or desserts.</p>
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=150&q=80" alt="Golden Crust" style="width:120px;height:auto;margin-top:20px;border-radius:10px;">
+        </div>
+
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">Quick Links</h3>
+            <ul style="list-style:none;padding:0;">
+                <li style="margin-bottom:12px;"><a href="index.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Home</a></li>
+                <li style="margin-bottom:12px;"><a href="menu.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Menu</a></li>
+                <li style="margin-bottom:12px;"><a href="blog.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Blog</a></li>
+                <li style="margin-bottom:12px;"><a href="email.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Email Marketing</a></li>
+                <li style="margin-bottom:12px;"><a href="career.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">FAQ</a></li>
+                <li style="margin-bottom:12px;"><a href="booking.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">Contact Us</h3>
+            <p style="color:#aaa;font-size:14px;margin-bottom:15px;"><strong style="color:var(--accent);">Email:</strong> goldencrustbakery@gmail.com</p>
+            <p style="color:#aaa;font-size:14px;margin-bottom:15px;"><strong style="color:var(--accent);">Call Us:</strong> +91 8886300194</p>
+            <p style="color:#aaa;font-size:14px;margin-bottom:20px;"><strong style="color:var(--accent);">Location:</strong> Orchid woods, B 12, near Palladium, opp. vodafone house, Prahlad Nagar, Ahmedabad, Gujarat 380015</p>
+            
+            <div style="display:flex;gap:15px;margin-top:25px;">
+                <a href="https://facebook.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#1877f2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/919876543210" target="_blank" style="width:45px;height:45px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://twitter.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#1da1f2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+                <a href="https://youtube.com/@goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#ff0000;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;padding-top:30px;border-top:1px solid rgba(255,107,53,0.2);color:#888;font-size:13px;">
+        <p>&copy; 2026 Golden Crust Bakery. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    const userBtn = document.getElementById('userBtn');
+    
+    if (loggedInUser && userBtn) {
+        userBtn.textContent = loggedInUser;
+        userBtn.href = '#';
+        userBtn.onclick = function(e) {
+            e.preventDefault();
+            if(confirm('Do you want to logout?')) {
+                localStorage.removeItem('loggedInUser');
+                window.location.reload();
+            }
+        };
+    }
+});
+</script>
+
+</body>
+</html>

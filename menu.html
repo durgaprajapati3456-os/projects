@@ -1,0 +1,338 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu | Golden Crust Bakery</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--accent:#ff6b35;
+--gold:#ffd700;
+--dark:#2c1810;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:var(--dark);color:#fff;overflow-x:hidden;}
+
+.bg-glow{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle at 80% 20%, rgba(255,107,53,0.15), transparent 40%),
+radial-gradient(circle at 20% 80%, rgba(255,215,0,0.1), transparent 40%);
+z-index:-1;
+}
+
+nav{
+display:flex; justify-content:space-between; align-items:center;
+padding:15px 5%; position:fixed; width:90%; top:20px; left:5%;
+background:rgba(44,24,16,0.8); backdrop-filter:blur(20px);
+border-radius:50px; border:1px solid rgba(255,107,53,0.3); z-index:1000;
+}
+
+.logo{ font-family:'Playfair Display'; font-size:20px; letter-spacing:2px; color:#fff; text-decoration:none; }
+.logo span{color:var(--accent);}
+
+nav ul{ list-style:none; display:flex; align-items: center;}
+nav ul li a{ color:#fff; text-decoration:none; margin:0 12px; font-size:11px; transition:.3s; text-transform: uppercase; font-weight: 600;}
+nav ul li a:hover{color:var(--accent);}
+
+.member-btn{ border:1px solid var(--accent); padding:8px 20px; border-radius:30px; font-size:11px; text-decoration:none; color:#fff; transition: 0.3s;}
+.member-btn:hover { background: var(--accent); }
+
+.menu-section{
+padding:150px 8% 80px;
+}
+
+.menu-header{
+text-align:center;
+margin-bottom:60px;
+}
+
+.menu-header h1{
+font-family:'Playfair Display';
+font-size:50px;
+margin-bottom:15px;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:40px;
+margin-top:50px;
+}
+
+.gallery-item{
+position:relative;
+border-radius:20px;
+overflow:hidden;
+border:2px solid rgba(255,107,53,0.2);
+transition:0.3s;
+cursor:pointer;
+}
+
+.gallery-item:hover{
+transform:translateY(-10px);
+border-color:var(--accent);
+box-shadow:0 20px 40px rgba(255,107,53,0.4);
+}
+
+.gallery-item img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.gallery-overlay{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+background:linear-gradient(transparent, rgba(0,0,0,0.9));
+padding:30px;
+color:#fff;
+}
+
+.gallery-overlay h3{
+font-family:'Playfair Display';
+color:var(--gold);
+font-size:24px;
+margin-bottom:8px;
+}
+
+.price{
+font-size:20px;
+color:var(--accent);
+font-weight:700;
+margin-bottom:10px;
+}
+
+.gallery-overlay p{
+font-size:14px;
+color:#ccc;
+margin-bottom:15px;
+}
+
+.book-now-btn{
+display:inline-block;
+padding:10px 25px;
+background:var(--accent);
+color:#fff;
+text-decoration:none;
+border-radius:25px;
+font-weight:600;
+font-size:12px;
+transition:0.3s;
+}
+
+.book-now-btn:hover{
+background:var(--gold);
+color:#333;
+transform:scale(1.05);
+}
+
+.social{ position:fixed; bottom:30px; right:30px; display:flex; flex-direction:column; gap:15px; z-index: 1001;}
+.social a{ width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:22px; text-decoration:none; box-shadow:0 10px 20px rgba(0,0,0,0.3); transition:0.3s; }
+.social a:hover{ transform:scale(1.1) rotate(10deg); }
+.whatsapp{background:#25d366;}
+.instagram{ background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7); }
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<nav>
+<a href="index.html" class="logo">GOLDEN<span>.</span> CRUST</a>
+
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="email.html">Email Marketing</a></li>
+    <li><a href="career.html">Promotion</a></li>
+    <li><a href="social.html">Digital Marketing</a></li>
+    <li><a href="video.html">Video Marketing</a></li>
+</ul>
+
+<a href="login.html" class="member-btn" id="userBtn">Login</a>
+</nav>
+
+<section class="menu-section">
+    <div class="menu-header">
+        <h1>OUR <span style="color:var(--accent);">MENU</span></h1>
+        <p style="color:#aaa;">Freshly baked delights made with love</p>
+    </div>
+
+    <div class="gallery-grid">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Chocolate Cake">
+            <div class="gallery-overlay">
+                <h3>Chocolate Cake</h3>
+                <div class="price">₹899</div>
+                <p>Rich chocolate layers with creamy frosting</p>
+                <a href="booking.html?item=Chocolate Cake&price=899&image=chocolate-cake.jpg" class="book-now-btn">Order Now</a>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=600&q=80" alt="Vanilla Cupcakes">
+            <div class="gallery-overlay">
+                <h3>Vanilla Cupcakes</h3>
+                <div class="price">₹599</div>
+                <p>Classic vanilla cupcakes with buttercream</p>
+                <a href="booking.html?item=Vanilla Cupcakes&price=599&image=vanilla-cupcakes.jpg" class="book-now-btn">Order Now</a>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Fresh Croissants">
+            <div class="gallery-overlay">
+                <h3>Fresh Croissants</h3>
+                <div class="price">₹299</div>
+                <p>Buttery, flaky croissants baked fresh daily</p>
+                <a href="booking.html?item=Fresh Croissants&price=299&image=croissants.jpg" class="book-now-btn">Order Now</a>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Artisan Bread">
+            <div class="gallery-overlay">
+                <h3>Artisan Bread</h3>
+                <div class="price">₹199</div>
+                <p>Handcrafted sourdough with crispy crust</p>
+                <a href="booking.html?item=Artisan Bread&price=199&image=artisan-bread.jpg" class="book-now-btn">Order Now</a>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=600&q=80" alt="Wedding Cake">
+            <div class="gallery-overlay">
+                <h3>Wedding Cake</h3>
+                <div class="price">₹2,999</div>
+                <p>Custom wedding cakes for your special day</p>
+                <a href="booking.html?item=Wedding Cake&price=2999&image=wedding-cake.jpg" class="book-now-btn">Order Now</a>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=600&q=80" alt="Macarons">
+            <div class="gallery-overlay">
+                <h3>French Macarons</h3>
+                <div class="price">₹799</div>
+                <p>Delicate French macarons in various flavors</p>
+                <a href="booking.html?item=French Macarons&price=799&image=macarons.jpg" class="book-now-btn">Order Now</a>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80" alt="Fruit Tart">
+            <div class="gallery-overlay">
+                <h3>Seasonal Fruit Tart</h3>
+                <div class="price">₹699</div>
+                <p>Fresh seasonal fruits on pastry cream base</p>
+                <a href="booking.html?item=Seasonal Fruit Tart&price=699&image=fruit-tart.jpg" class="book-now-btn">Order Now</a>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80" alt="Donuts">
+            <div class="gallery-overlay">
+                <h3>Gourmet Donuts</h3>
+                <div class="price">₹399</div>
+                <p>Artisan donuts with premium glazes</p>
+                <a href="booking.html?item=Gourmet Donuts&price=399&image=donuts.jpg" class="book-now-btn">Order Now</a>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1517427294546-5aa121f68e8a?auto=format&fit=crop&w=600&q=80" alt="Birthday Cake">
+            <div class="gallery-overlay">
+                <h3>Custom Birthday Cake</h3>
+                <div class="price">₹1,299</div>
+                <p>Personalized birthday cakes with custom designs</p>
+                <a href="booking.html?item=Custom Birthday Cake&price=1299&image=birthday-cake.jpg" class="book-now-btn">Order Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer style="background:#1a0f08;padding:60px 8% 30px;border-top:2px solid rgba(255,107,53,0.3);margin-top:80px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:50px;margin-bottom:40px;">
+        
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">About Us</h3>
+            <p style="color:#aaa;line-height:1.8;font-size:14px;">Create lasting memories for your celebration by ordering delightful, freshly made, and homemade cakes or desserts.</p>
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=150&q=80" alt="Golden Crust" style="width:120px;height:auto;margin-top:20px;border-radius:10px;">
+        </div>
+
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">Quick Links</h3>
+            <ul style="list-style:none;padding:0;">
+                <li style="margin-bottom:12px;"><a href="index.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Home</a></li>
+                <li style="margin-bottom:12px;"><a href="menu.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Menu</a></li>
+                <li style="margin-bottom:12px;"><a href="blog.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Blog</a></li>
+                <li style="margin-bottom:12px;"><a href="email.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Email Marketing</a></li>
+                <li style="margin-bottom:12px;"><a href="career.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">FAQ</a></li>
+                <li style="margin-bottom:12px;"><a href="booking.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">Contact Us</h3>
+            <p style="color:#aaa;font-size:14px;margin-bottom:15px;"><strong style="color:var(--accent);">Email:</strong> goldencrustbakery@gmail.com</p>
+            <p style="color:#aaa;font-size:14px;margin-bottom:15px;"><strong style="color:var(--accent);">Call Us:</strong> +91 8886300194</p>
+            <p style="color:#aaa;font-size:14px;margin-bottom:20px;"><strong style="color:var(--accent);">Location:</strong> Orchid woods, B 12, near Palladium, opp. vodafone house, Prahlad Nagar, Ahmedabad, Gujarat 380015</p>
+            
+            <div style="display:flex;gap:15px;margin-top:25px;">
+                <a href="https://facebook.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#1877f2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/919876543210" target="_blank" style="width:45px;height:45px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://twitter.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#1da1f2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+                <a href="https://youtube.com/@goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#ff0000;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;padding-top:30px;border-top:1px solid rgba(255,107,53,0.2);color:#888;font-size:13px;">
+        <p>&copy; 2026 Golden Crust Bakery. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    const userBtn = document.getElementById('userBtn');
+    
+    if (loggedInUser && userBtn) {
+        userBtn.textContent = loggedInUser;
+        userBtn.href = '#';
+        userBtn.onclick = function(e) {
+            e.preventDefault();
+            if(confirm('Do you want to logout?')) {
+                localStorage.removeItem('loggedInUser');
+                window.location.reload();
+            }
+        };
+    }
+});
+</script>
+
+</body>
+</html>

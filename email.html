@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Email Marketing | Golden Crust Bakery</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--accent:#ff6b35;
+--gold:#ffd700;
+--dark:#2c1810;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:var(--dark);color:#fff;overflow-x:hidden;}
+
+.bg-glow{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle at 80% 20%, rgba(255,107,53,0.15), transparent 40%),
+radial-gradient(circle at 20% 80%, rgba(255,215,0,0.1), transparent 40%);
+z-index:-1;
+}
+
+nav{
+display:flex; justify-content:space-between; align-items:center;
+padding:15px 5%; position:fixed; width:90%; top:20px; left:5%;
+background:rgba(44,24,16,0.8); backdrop-filter:blur(20px);
+border-radius:50px; border:1px solid rgba(255,107,53,0.3); z-index:1000;
+}
+
+.logo{ font-family:'Playfair Display'; font-size:20px; letter-spacing:2px; color:#fff; text-decoration:none; }
+.logo span{color:var(--accent);}
+
+nav ul{ list-style:none; display:flex; align-items: center;}
+nav ul li a{ color:#fff; text-decoration:none; margin:0 12px; font-size:11px; transition:.3s; text-transform: uppercase; font-weight: 600;}
+nav ul li a:hover{color:var(--accent);}
+
+.member-btn{ border:1px solid var(--accent); padding:8px 20px; border-radius:30px; font-size:11px; text-decoration:none; color:#fff; transition: 0.3s;}
+.member-btn:hover { background: var(--accent); }
+
+.email-section{
+padding:150px 8% 80px;
+}
+
+.email-header{
+text-align:center;
+margin-bottom:60px;
+}
+
+.email-header h1{
+font-family:'Playfair Display';
+font-size:50px;
+margin-bottom:15px;
+}
+
+.email-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:40px;
+margin-top:50px;
+}
+
+.email-card{
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:20px;
+border:1px solid rgba(255,107,53,0.2);
+transition:0.3s;
+cursor:pointer;
+}
+
+.email-card:hover{
+transform:translateY(-10px);
+border-color:var(--accent);
+box-shadow:0 15px 40px rgba(255,107,53,0.3);
+}
+
+.email-card i{
+font-size:50px;
+color:var(--accent);
+margin-bottom:25px;
+}
+
+.email-card h3{
+font-family:'Playfair Display';
+color:var(--gold);
+font-size:24px;
+margin-bottom:15px;
+}
+
+.email-card p{
+color:#aaa;
+font-size:14px;
+line-height:1.8;
+}
+
+.social{ position:fixed; bottom:30px; right:30px; display:flex; flex-direction:column; gap:15px; z-index: 1001;}
+.social a{ width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:22px; text-decoration:none; box-shadow:0 10px 20px rgba(0,0,0,0.3); transition:0.3s; }
+.social a:hover{ transform:scale(1.1) rotate(10deg); }
+.whatsapp{background:#25d366;}
+.instagram{ background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7); }
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<nav>
+<a href="index.html" class="logo">GOLDEN<span>.</span> CRUST</a>
+
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="email.html">Email Marketing</a></li>
+    <li><a href="career.html">Promotion</a></li>
+    <li><a href="social.html">Digital Marketing</a></li>
+    <li><a href="video.html">Video Marketing</a></li>
+</ul>
+
+<a href="login.html" class="member-btn" id="userBtn">Login</a>
+</nav>
+
+<section class="email-section">
+    <div class="email-header">
+        <h1>EMAIL <span style="color:var(--accent);">MARKETING</span></h1>
+        <p style="color:#aaa;">Delicious campaigns that drive customer engagement</p>
+    </div>
+
+    <div class="email-grid">
+        
+        <div class="email-card" onclick="window.location.href='email-welcome.html'">
+            <i class="fas fa-heart"></i>
+            <h3>Welcome Emails</h3>
+            <p>Warm welcome messages for new subscribers with special discount codes and introduction to our bakery specialties.</p>
+        </div>
+
+        <div class="email-card" onclick="window.location.href='email-promotional.html'">
+            <i class="fas fa-tags"></i>
+            <h3>Promotional Offers</h3>
+            <p>Exclusive deals, seasonal discounts, and limited-time offers on cakes, pastries, and bakery packages.</p>
+        </div>
+
+        <div class="email-card" onclick="window.location.href='email-reminder.html'">
+            <i class="fas fa-bell"></i>
+            <h3>Order Reminders</h3>
+            <p>Automated reminders for upcoming orders and follow-up messages for repeat customers.</p>
+        </div>
+
+        <div class="email-card" onclick="window.location.href='email-newproducts.html'">
+            <i class="fas fa-birthday-cake"></i>
+            <h3>New Products Launch</h3>
+            <p>Announcements about new cake designs, seasonal specialties, and bakery innovations available at our store.</p>
+        </div>
+
+        <div class="email-card" onclick="window.location.href='email-birthday.html'">
+            <i class="fas fa-gift"></i>
+            <h3>Birthday Specials</h3>
+            <p>Personalized birthday wishes with special discounts and complimentary add-ons for your celebration.</p>
+        </div>
+
+        <div class="email-card" onclick="window.location.href='email-recipes.html'">
+            <i class="fas fa-book"></i>
+            <h3>Baking Tips & Recipes</h3>
+            <p>Weekly baking tips, recipe sharing, and DIY tutorials from our expert bakers and pastry chefs.</p>
+        </div>
+
+    </div>
+
+    <div class="subscribe-section" style="margin-top:80px;text-align:center;padding:60px 40px;background:linear-gradient(135deg,rgba(255,107,53,0.1),rgba(255,215,0,0.05));border-radius:25px;border:2px solid rgba(255,107,53,0.3);">
+        <i class="fas fa-envelope" style="font-size:60px;color:var(--accent);margin-bottom:20px;"></i>
+        <h2 style="font-family:'Playfair Display';font-size:40px;margin-bottom:15px;">SUBSCRIBE TO OUR <span style="color:var(--accent);">NEWSLETTER</span></h2>
+        <p style="color:#aaa;font-size:16px;margin-bottom:35px;max-width:600px;margin-left:auto;margin-right:auto;">Get exclusive offers, baking tips, and updates on new products delivered to your inbox!</p>
+        
+        <form id="subscribeForm" style="max-width:500px;margin:0 auto;display:flex;gap:15px;flex-wrap:wrap;justify-content:center;">
+            <input type="email" id="emailInput" placeholder="Enter your email address" required style="flex:1;min-width:250px;padding:18px 25px;border-radius:50px;border:2px solid rgba(255,107,53,0.3);background:rgba(255,255,255,0.05);color:#fff;font-size:14px;outline:none;transition:0.3s;">
+            <button type="submit" style="padding:18px 40px;background:var(--accent);color:#fff;border:none;border-radius:50px;font-weight:700;font-size:14px;cursor:pointer;transition:0.3s;text-transform:uppercase;letter-spacing:1px;">Subscribe</button>
+        </form>
+        
+        <p id="subscribeMessage" style="margin-top:20px;color:var(--gold);font-size:14px;display:none;"></p>
+    </div>
+</section>
+
+<footer style="background:#1a0f08;padding:60px 8% 30px;border-top:2px solid rgba(255,107,53,0.3);margin-top:80px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:50px;margin-bottom:40px;">
+        
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">About Us</h3>
+            <p style="color:#aaa;line-height:1.8;font-size:14px;">Create lasting memories for your celebration by ordering delightful, freshly made, and homemade cakes or desserts.</p>
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=150&q=80" alt="Golden Crust" style="width:120px;height:auto;margin-top:20px;border-radius:10px;">
+        </div>
+
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">Quick Links</h3>
+            <ul style="list-style:none;padding:0;">
+                <li style="margin-bottom:12px;"><a href="index.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Home</a></li>
+                <li style="margin-bottom:12px;"><a href="menu.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Menu</a></li>
+                <li style="margin-bottom:12px;"><a href="blog.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Blog</a></li>
+                <li style="margin-bottom:12px;"><a href="email.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Email Marketing</a></li>
+                <li style="margin-bottom:12px;"><a href="career.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">FAQ</a></li>
+                <li style="margin-bottom:12px;"><a href="booking.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">Contact Us</h3>
+            <p style="color:#aaa;font-size:14px;margin-bottom:15px;"><strong style="color:var(--accent);">Email:</strong> goldencrustbakery@gmail.com</p>
+            <p style="color:#aaa;font-size:14px;margin-bottom:15px;"><strong style="color:var(--accent);">Call Us:</strong> +91 8886300194</p>
+            <p style="color:#aaa;font-size:14px;margin-bottom:20px;"><strong style="color:var(--accent);">Location:</strong> Orchid woods, B 12, near Palladium, opp. vodafone house, Prahlad Nagar, Ahmedabad, Gujarat 380015</p>
+            
+            <div style="display:flex;gap:15px;margin-top:25px;">
+                <a href="https://facebook.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#1877f2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/919876543210" target="_blank" style="width:45px;height:45px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://twitter.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#1da1f2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+                <a href="https://youtube.com/@goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#ff0000;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;padding-top:30px;border-top:1px solid rgba(255,107,53,0.2);color:#888;font-size:13px;">
+        <p>&copy; 2026 Golden Crust Bakery. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    const userBtn = document.getElementById('userBtn');
+    
+    if (loggedInUser && userBtn) {
+        userBtn.textContent = loggedInUser;
+        userBtn.href = '#';
+        userBtn.onclick = function(e) {
+            e.preventDefault();
+            if(confirm('Do you want to logout?')) {
+                localStorage.removeItem('loggedInUser');
+                window.location.reload();
+            }
+        };
+    }
+});
+
+// Subscribe form handling
+document.getElementById('subscribeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const emailInput = document.getElementById('emailInput');
+    const message = document.getElementById('subscribeMessage');
+    const email = emailInput.value;
+    
+    if(email) {
+        // Store subscriber email
+        let subscribers = JSON.parse(localStorage.getItem('subscribers') || '[]');
+        if(!subscribers.includes(email)) {
+            subscribers.push(email);
+            localStorage.setItem('subscribers', JSON.stringify(subscribers));
+            message.textContent = '✓ Thank you for subscribing! Check your inbox for exclusive offers.';
+            message.style.color = 'var(--gold)';
+        } else {
+            message.textContent = 'You are already subscribed!';
+            message.style.color = 'var(--accent)';
+        }
+        message.style.display = 'block';
+        emailInput.value = '';
+        
+        setTimeout(() => {
+            message.style.display = 'none';
+        }, 5000);
+    }
+});
+
+// Input focus effect
+document.getElementById('emailInput').addEventListener('focus', function() {
+    this.style.borderColor = 'var(--accent)';
+    this.style.boxShadow = '0 0 20px rgba(255,107,53,0.3)';
+});
+
+document.getElementById('emailInput').addEventListener('blur', function() {
+    this.style.borderColor = 'rgba(255,107,53,0.3)';
+    this.style.boxShadow = 'none';
+});
+</script>
+
+</body>
+</html>

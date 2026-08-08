@@ -1,0 +1,440 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golden Crust Bakery | Premium Cakes & Pastries 2026</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--accent:#ff6b35; /* Orange */
+--gold:#ffd700;
+--glass:rgba(255,255,255,0.05);
+--dark:#2c1810;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:var(--dark);color:#fff;overflow-x:hidden;}
+
+.bg-glow{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle at 80% 20%, rgba(255,107,53,0.15), transparent 40%),
+radial-gradient(circle at 20% 80%, rgba(255,215,0,0.1), transparent 40%);
+z-index:-1;
+}
+
+/* NAVIGATION */
+nav{
+display:flex; 
+justify-content:space-between; 
+align-items:center;
+padding:20px 6%; 
+position:fixed; 
+width:88%; 
+top:25px; 
+left:6%;
+background:rgba(44,24,16,0.95); 
+backdrop-filter:blur(25px);
+border-radius:60px; 
+border:2px solid rgba(255,107,53,0.4); 
+z-index:1000;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+.logo{ 
+font-family:'Playfair Display'; 
+font-size:24px; 
+letter-spacing:3px; 
+color:#fff; 
+text-decoration:none;
+text-shadow:2px 2px 4px rgba(0,0,0,0.3);
+}
+.logo span{
+color:var(--accent);
+font-size:28px;
+}
+
+nav ul{ list-style:none; display:flex; align-items: center; gap:5px;}
+nav ul li a{ 
+color:#fff; 
+text-decoration:none; 
+padding:8px 16px; 
+font-size:11px; 
+transition:.3s; 
+text-transform: uppercase; 
+font-weight: 600;
+border-radius:25px;
+}
+nav ul li a:hover{
+color:var(--accent);
+background:rgba(255,107,53,0.1);
+}
+
+.member-btn{ 
+border:2px solid var(--accent); 
+padding:10px 25px; 
+border-radius:30px; 
+font-size:11px; 
+text-decoration:none; 
+color:#fff; 
+transition: 0.3s;
+font-weight:600;
+}
+.member-btn:hover { 
+background: var(--accent);
+transform:scale(1.05);
+}
+
+/* HERO */
+.hero{
+height:100vh; 
+display:flex; 
+align-items:center; 
+justify-content:center;
+text-align:center;
+padding:0 8%;
+background:linear-gradient(rgba(44,24,16,0.7), rgba(44,24,16,0.7)),
+url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1920');
+background-size:cover; 
+background-position:center;
+background-attachment:fixed;
+}
+
+.hero-content{max-width:800px;margin:0 auto;}
+.hero-content h4{
+color:var(--gold);
+font-family:'Playfair Display';
+font-size:16px;
+letter-spacing:6px;
+margin-bottom:20px;
+text-transform:uppercase;
+}
+.hero-content h1{ 
+font-size:clamp(45px,7vw,85px); 
+margin:20px 0; 
+font-family: 'Playfair Display'; 
+line-height: 1.1;
+color:#fff;
+text-shadow:2px 2px 4px rgba(0,0,0,0.5);
+animation:fadeInUp 1s ease-out;
+}
+@keyframes fadeInUp{
+from{opacity:0;transform:translateY(30px);}
+to{opacity:1;transform:translateY(0);}
+}
+.hero-content p{
+font-size:18px;
+color:#f0f0f0;
+margin:30px auto;
+max-width:600px;
+line-height:1.8;
+}
+.cta-main{ 
+display:inline-block; 
+padding:20px 50px; 
+background:linear-gradient(135deg, var(--accent), #ff8c5a); 
+color:#fff; 
+text-decoration:none; 
+border-radius:50px; 
+font-weight:700; 
+letter-spacing:2px; 
+transition:0.3s;
+font-size:14px;
+text-transform:uppercase;
+margin-top:20px;
+position:relative;
+overflow:hidden;
+}
+.cta-main:before{
+content:'';
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+transition:0.5s;
+}
+.cta-main:hover:before{
+left:100%;
+}
+.cta-main:hover { 
+transform:scale(1.1) translateY(-5px); 
+box-shadow:0 20px 50px rgba(255,107,53,0.7); 
+}
+
+/* SERVICES */
+.services{ 
+padding:120px 8%; 
+background:#1a0f08;
+position:relative;
+overflow:hidden;
+}
+.services:before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+right:0;
+height:100px;
+background:linear-gradient(to bottom, var(--dark), transparent);
+}
+.services:after{
+content:'';
+position:absolute;
+bottom:-50%;
+right:-10%;
+width:500px;
+height:500px;
+background:radial-gradient(circle, rgba(255,107,53,0.1), transparent);
+border-radius:50%;
+animation:float 8s ease-in-out infinite;
+}
+@keyframes float{
+0%, 100%{transform:translateY(0) rotate(0deg);}
+50%{transform:translateY(-30px) rotate(180deg);}
+}
+.services h2{
+font-family:'Playfair Display';
+text-align:center;
+font-size:50px;
+margin-bottom:15px;
+color:#fff;
+}
+.services > p{
+text-align:center;
+color:#aaa;
+font-size:18px;
+margin-bottom:70px;
+}
+.service-grid{ 
+display:grid; 
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); 
+gap:40px; 
+margin-top:50px; 
+}
+.service-card{ 
+background:linear-gradient(135deg, rgba(255,107,53,0.1), rgba(255,215,0,0.05));
+padding:50px 35px; 
+border-radius:25px; 
+border:2px solid rgba(255,107,53,0.3); 
+transition:0.4s; 
+text-align:center; 
+cursor:pointer; 
+text-decoration:none; 
+display:block; 
+color:#fff;
+position:relative;
+overflow:hidden;
+}
+.service-card:before{
+content:'';
+position:absolute;
+top:-50%;
+left:-50%;
+width:200%;
+height:200%;
+background:radial-gradient(circle, rgba(255,107,53,0.1), transparent);
+transform:scale(0);
+transition:0.5s;
+}
+.service-card:hover:before{
+transform:scale(1);
+}
+.service-card:hover { 
+border-color:var(--accent); 
+transform:translateY(-15px) scale(1.02); 
+box-shadow:0 20px 50px rgba(255,107,53,0.4); 
+}
+.service-card i { 
+font-size:60px; 
+color:var(--accent); 
+margin-bottom:25px;
+transition:0.3s;
+}
+.service-card:hover i{
+transform:scale(1.2) rotate(10deg);
+}
+.service-card h3{ 
+color:var(--gold); 
+font-family:'Playfair Display'; 
+font-size:24px; 
+margin-bottom:18px; 
+}
+.service-card p { 
+font-size:15px; 
+color:#ccc; 
+line-height:1.8; 
+}
+
+footer a:hover{
+transform:scale(1.1);
+box-shadow:0 5px 15px rgba(255,107,53,0.5);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<nav>
+<a href="index.html" class="logo">GOLDEN<span>.</span> CRUST</a>
+
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="email.html">Email Marketing</a></li>
+    <li><a href="career.html">Promotion</a></li>
+    <li><a href="social.html">Digital Marketing</a></li>
+    <li><a href="video.html">Video Marketing</a></li>
+</ul>
+
+<a href="login.html" class="member-btn" id="userBtn">Login</a>
+</nav>
+
+<div class="hero">
+    <div class="hero-content">
+        <h4>ARTISAN BAKERY & PASTRY</h4>
+        <h1>FRESHLY BAKED<br><span style="color:var(--accent);">DELIGHTS</span></h1>
+        <p>Experience artisan bakery delights with expert bakers. From classic breads to stunning custom cakes, we bring your Golden Crust to life.</p>
+        <a href="#" onclick="checkLoginAndOrder(event)" class="cta-main">Order Now</a>
+    </div>
+</div>
+
+<section class="services">
+    <h2>OUR <span style="color:var(--accent);">SPECIALTIES</span></h2>
+    <p>Handcrafted with Love, Baked to Perfection</p>
+
+    <div class="service-grid">
+        <a href="menu.html" class="service-card">
+            <i class="fas fa-birthday-cake"></i>
+            <h3>Custom Cakes</h3>
+            <p>Beautiful custom cakes for birthdays, weddings, and special occasions. Made with premium ingredients and artistic designs.</p>
+        </a>
+
+        <a href="menu.html" class="service-card">
+            <i class="fas fa-cookie-bite"></i>
+            <h3>Fresh Pastries</h3>
+            <p>Daily fresh pastries including croissants, danishes, and seasonal specialties. Perfect for breakfast or afternoon treats.</p>
+        </a>
+
+        <a href="menu.html" class="service-card">
+            <i class="fas fa-bread-slice"></i>
+            <h3>Artisan Breads</h3>
+            <p>Handcrafted breads using traditional methods. From sourdough to whole grain, baked fresh every morning.</p>
+        </a>
+
+        <a href="menu.html" class="service-card">
+            <i class="fas fa-ice-cream"></i>
+            <h3>Gourmet Desserts</h3>
+            <p>Exquisite desserts and sweet treats. Macarons, éclairs, tarts, and seasonal specialties made by expert pastry chefs.</p>
+        </a>
+
+        <a href="menu.html" class="service-card">
+            <i class="fas fa-utensils"></i>
+            <h3>Event Catering</h3>
+            <p>Complete catering services for events, parties, and corporate functions. Custom menus and professional presentation.</p>
+        </a>
+
+        <a href="menu.html" class="service-card">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>Baking Classes</h3>
+            <p>Learn from professional bakers in our hands-on classes. From basic techniques to advanced pastry skills.</p>
+        </a>
+    </div>
+</section>
+
+<footer style="background:#1a0f08;padding:60px 8% 30px;border-top:2px solid rgba(255,107,53,0.3);margin-top:80px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:50px;margin-bottom:40px;">
+        
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">About Us</h3>
+            <p style="color:#aaa;line-height:1.8;font-size:14px;">Create lasting memories for your celebration by ordering delightful, freshly made, and homemade cakes or desserts.</p>
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=150&q=80" alt="Golden Crust" style="width:120px;height:auto;margin-top:20px;border-radius:10px;">
+        </div>
+
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">Quick Links</h3>
+            <ul style="list-style:none;padding:0;">
+                <li style="margin-bottom:12px;"><a href="index.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Home</a></li>
+                <li style="margin-bottom:12px;"><a href="menu.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Menu</a></li>
+                <li style="margin-bottom:12px;"><a href="blog.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Blog</a></li>
+                <li style="margin-bottom:12px;"><a href="email.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Email Marketing</a></li>
+                <li style="margin-bottom:12px;"><a href="career.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">FAQ</a></li>
+                <li style="margin-bottom:12px;"><a href="booking.html" style="color:#aaa;text-decoration:none;font-size:14px;transition:0.3s;">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 style="font-family:'Playfair Display';font-size:28px;color:var(--gold);margin-bottom:20px;">Contact Us</h3>
+            <p style="color:#aaa;font-size:14px;margin-bottom:15px;"><strong style="color:var(--accent);">Email:</strong> goldencrustbakery@gmail.com</p>
+            <p style="color:#aaa;font-size:14px;margin-bottom:15px;"><strong style="color:var(--accent);">Call Us:</strong> +91 8886300194</p>
+            <p style="color:#aaa;font-size:14px;margin-bottom:20px;"><strong style="color:var(--accent);">Location:</strong> Orchid woods, B 12, near Palladium, opp. vodafone house, Prahlad Nagar, Ahmedabad, Gujarat 380015</p>
+            
+            <div style="display:flex;gap:15px;margin-top:25px;">
+                <a href="https://facebook.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#1877f2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/919876543210" target="_blank" style="width:45px;height:45px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://twitter.com/goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#1da1f2;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-twitter"></i>
+                </a>
+                <a href="https://youtube.com/@goldencrustbakery" target="_blank" style="width:45px;height:45px;background:#ff0000;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;transition:0.3s;">
+                    <i class="fa-brands fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;padding-top:30px;border-top:1px solid rgba(255,107,53,0.2);color:#888;font-size:13px;">
+        <p>&copy; 2026 Golden Crust Bakery. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+function checkLoginAndOrder(event) {
+    event.preventDefault();
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    
+    if (!loggedInUser) {
+        alert('Please login first to place an order!');
+        window.location.href = 'login.html';
+    } else {
+        window.location.href = 'menu.html';
+    }
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    const userBtn = document.getElementById('userBtn');
+    
+    if (loggedInUser && userBtn) {
+        userBtn.textContent = loggedInUser;
+        userBtn.href = '#';
+        userBtn.onclick = function(e) {
+            e.preventDefault();
+            if(confirm('Do you want to logout?')) {
+                localStorage.removeItem('loggedInUser');
+                window.location.reload();
+            }
+        };
+    }
+});
+</script>
+
+</body>
+</html>

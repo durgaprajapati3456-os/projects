@@ -1,0 +1,441 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Now | Golden Crust Bakery</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--accent:#ff6b35;
+--gold:#ffd700;
+--dark:#2c1810;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:var(--dark);color:#fff;overflow-x:hidden;}
+
+<script>
+// Check if user is logged in before allowing booking
+window.addEventListener('DOMContentLoaded', function() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    
+    if (!loggedInUser) {
+        alert('Please login first to place an order!');
+        window.location.href = 'login.html';
+    }
+});
+</script>
+
+.bg-glow{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle at 80% 20%, rgba(255,107,53,0.15), transparent 40%),
+radial-gradient(circle at 20% 80%, rgba(255,215,0,0.1), transparent 40%);
+z-index:-1;
+}
+
+nav{
+display:flex; justify-content:space-between; align-items:center;
+padding:15px 5%; position:fixed; width:90%; top:20px; left:5%;
+background:rgba(44,24,16,0.8); backdrop-filter:blur(20px);
+border-radius:50px; border:1px solid rgba(255,107,53,0.3); z-index:1000;
+}
+
+.logo{ font-family:'Playfair Display'; font-size:20px; letter-spacing:2px; color:#fff; text-decoration:none; }
+.logo span{color:var(--accent);}
+
+nav ul{ list-style:none; display:flex; align-items: center;}
+nav ul li a{ color:#fff; text-decoration:none; margin:0 12px; font-size:11px; transition:.3s; text-transform: uppercase; font-weight: 600;}
+nav ul li a:hover{color:var(--accent);}
+
+.member-btn{ border:1px solid var(--accent); padding:8px 20px; border-radius:30px; font-size:11px; text-decoration:none; color:#fff; transition: 0.3s;}
+.member-btn:hover { background: var(--accent); }
+
+.booking-section{
+padding:150px 8% 80px;
+max-width:1200px;
+margin:0 auto;
+}
+
+.booking-header{
+text-align:center;
+margin-bottom:50px;
+}
+
+.booking-header h1{
+font-family:'Playfair Display';
+font-size:45px;
+margin-bottom:15px;
+color:var(--gold);
+}
+
+.booking-container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:start;
+}
+
+.item-preview{
+background:rgba(255,255,255,0.05);
+padding:30px;
+border-radius:20px;
+border:1px solid rgba(255,107,53,0.2);
+text-align:center;
+}
+
+.item-image{
+width:100%;
+height:300px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:25px;
+border:2px solid rgba(255,107,53,0.3);
+}
+
+.item-preview h2{
+font-family:'Playfair Display';
+color:var(--gold);
+font-size:28px;
+margin-bottom:15px;
+}
+
+.item-price{
+font-size:24px;
+color:var(--accent);
+font-weight:700;
+margin-bottom:20px;
+}
+
+.booking-form{
+background:rgba(255,255,255,0.05);
+padding:40px;
+border-radius:20px;
+border:1px solid rgba(255,107,53,0.2);
+}
+
+.form-group{
+margin-bottom:25px;
+}
+
+.form-group label{
+display:block;
+margin-bottom:8px;
+color:#ccc;
+font-weight:600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+width:100%;
+padding:15px;
+background:rgba(255,255,255,0.1);
+border:1px solid rgba(255,107,53,0.3);
+border-radius:10px;
+color:#fff;
+font-size:16px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+outline:none;
+border-color:var(--accent);
+box-shadow:0 0 10px rgba(255,107,53,0.3);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder{
+color:#aaa;
+}
+
+.form-group select option{
+background:var(--dark);
+color:#fff;
+}
+
+.quantity-controls{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.qty-btn{
+width:40px;
+height:40px;
+background:var(--accent);
+color:#fff;
+border:none;
+border-radius:50%;
+font-size:18px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.qty-btn:hover{
+background:var(--gold);
+color:#333;
+}
+
+.quantity-display{
+font-size:20px;
+font-weight:700;
+color:var(--gold);
+min-width:50px;
+text-align:center;
+}
+
+.total-section{
+background:rgba(255,107,53,0.1);
+padding:20px;
+border-radius:15px;
+margin:25px 0;
+}
+
+.total-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.total-row.final{
+font-size:20px;
+font-weight:700;
+color:var(--gold);
+border-top:1px solid rgba(255,107,53,0.3);
+padding-top:15px;
+margin-top:15px;
+}
+
+.submit-btn{
+width:100%;
+padding:18px;
+background:var(--accent);
+color:#fff;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:700;
+cursor:pointer;
+transition:0.3s;
+}
+
+.submit-btn:hover{
+background:var(--gold);
+color:#333;
+transform:translateY(-2px);
+}
+
+@media(max-width:768px){
+.booking-container{
+grid-template-columns:1fr;
+gap:30px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<script>
+// Check if user is logged in before allowing booking
+window.addEventListener('DOMContentLoaded', function() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    
+    if (!loggedInUser) {
+        alert('Please login first to place an order!');
+        window.location.href = 'login.html';
+    }
+});
+</script>
+
+<div class="bg-glow"></div>
+
+<nav>
+<a href="index.html" class="logo">GOLDEN<span>.</span> CRUST</a>
+
+<ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="menu.html">Menu</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="email.html">Email Marketing</a></li>
+    <li><a href="career.html">Promotion</a></li>
+    <li><a href="social.html">Digital Marketing</a></li>
+    <li><a href="video.html">Video Marketing</a></li>
+</ul>
+
+<a href="login.html" class="member-btn" id="userBtn">Login</a>
+</nav>
+
+<section class="booking-section">
+    <div class="booking-header">
+        <h1>PLACE YOUR <span style="color:var(--accent);">ORDER</span></h1>
+        <p style="color:#aaa;">Fresh baked goods delivered to your doorstep</p>
+    </div>
+
+    <div class="booking-container">
+        <div class="item-preview">
+            <img id="itemImage" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Selected Item" class="item-image">
+            <h2 id="itemName">Chocolate Cake</h2>
+            <div id="itemPrice" class="item-price">₹899</div>
+            <p style="color:#ccc;">Freshly baked with premium ingredients</p>
+        </div>
+
+        <div class="booking-form">
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" rows="3" placeholder="Enter your complete address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryDate">Delivery Date</label>
+                    <input type="date" id="deliveryDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryTime">Preferred Time</label>
+                    <select id="deliveryTime" required>
+                        <option value="">Select time slot</option>
+                        <option value="9:00 AM - 12:00 PM">9:00 AM - 12:00 PM</option>
+                        <option value="12:00 PM - 3:00 PM">12:00 PM - 3:00 PM</option>
+                        <option value="3:00 PM - 6:00 PM">3:00 PM - 6:00 PM</option>
+                        <option value="6:00 PM - 9:00 PM">6:00 PM - 9:00 PM</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <div class="quantity-controls">
+                        <button type="button" class="qty-btn" onclick="changeQuantity(-1)">-</button>
+                        <span class="quantity-display" id="quantity">1</span>
+                        <button type="button" class="qty-btn" onclick="changeQuantity(1)">+</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialInstructions">Special Instructions (Optional)</label>
+                    <textarea id="specialInstructions" rows="3" placeholder="Any special requests or dietary requirements"></textarea>
+                </div>
+
+                <div class="total-section">
+                    <div class="total-row">
+                        <span>Item Price:</span>
+                        <span id="basePrice">₹899</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Quantity:</span>
+                        <span id="qtyDisplay">1</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Delivery Charges:</span>
+                        <span>₹50</span>
+                    </div>
+                    <div class="total-row final">
+                        <span>Total Amount:</span>
+                        <span id="totalAmount">₹949</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">PLACE ORDER</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+let currentQuantity = 1;
+let basePrice = 899;
+
+// Get URL parameters
+const urlParams = new URLSearchParams(window.location.search);
+const itemName = urlParams.get('item') || 'Chocolate Cake';
+const itemPrice = urlParams.get('price') || '899';
+const itemImage = urlParams.get('image') || 'chocolate-cake.jpg';
+
+// Update item details
+document.getElementById('itemName').textContent = itemName;
+document.getElementById('itemPrice').textContent = '₹' + itemPrice;
+document.getElementById('basePrice').textContent = '₹' + itemPrice;
+basePrice = parseInt(itemPrice);
+
+// Set minimum date to today
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('deliveryDate').min = today;
+
+function changeQuantity(change) {
+    currentQuantity = Math.max(1, currentQuantity + change);
+    document.getElementById('quantity').textContent = currentQuantity;
+    document.getElementById('qtyDisplay').textContent = currentQuantity;
+    updateTotal();
+}
+
+function updateTotal() {
+    const subtotal = basePrice * currentQuantity;
+    const delivery = 50;
+    const total = subtotal + delivery;
+    document.getElementById('totalAmount').textContent = '₹' + total;
+}
+
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const formData = {
+        item: itemName,
+        price: basePrice,
+        quantity: currentQuantity,
+        name: document.getElementById('customerName').value,
+        phone: document.getElementById('phone').value,
+        email: document.getElementById('email').value,
+        address: document.getElementById('address').value,
+        date: document.getElementById('deliveryDate').value,
+        time: document.getElementById('deliveryTime').value,
+        instructions: document.getElementById('specialInstructions').value,
+        total: (basePrice * currentQuantity) + 50
+    };
+    
+    alert('Order placed successfully! We will contact you soon for confirmation.');
+    window.location.href = 'menu.html';
+});
+
+window.addEventListener('DOMContentLoaded', function() {
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    const userBtn = document.getElementById('userBtn');
+    
+    if (loggedInUser && userBtn) {
+        userBtn.textContent = loggedInUser;
+        userBtn.href = '#';
+        userBtn.onclick = function(e) {
+            e.preventDefault();
+            if(confirm('Do you want to logout?')) {
+                localStorage.removeItem('loggedInUser');
+                window.location.reload();
+            }
+        };
+    }
+});
+</script>
+
+</body>
+</html>
